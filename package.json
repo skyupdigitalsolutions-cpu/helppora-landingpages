@@ -1,0 +1,16 @@
+{
+  "name": "helppora",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client --include=dev",
+    "postinstall": "npm install --prefix server && npm install --prefix client --include=dev",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm install --prefix client --include=dev && npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "admin": "npm run admin --prefix server --"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

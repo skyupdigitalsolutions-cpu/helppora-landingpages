@@ -1,0 +1,18 @@
+{
+  "name": "helppora-landingpage",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./client/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  }
+
+  // TO SAVE BOOKINGS: create a D1 database in Cloudflare, then remove the two slashes at the start of
+  // each line of the block below, paste the Database ID, and add a comma after the "assets" block above.
+  // ,"d1_databases": [
+  //   { "binding": "DB", "database_name": "helppora-db", "database_id": "PASTE_DATABASE_ID_HERE" }
+  // ]
+}

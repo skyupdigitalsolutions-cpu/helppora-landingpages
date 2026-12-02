@@ -1,0 +1,9 @@
+# Caddy gets and renews the HTTPS certificate by itself. Easiest option.
+# Replace the address with yours, point its DNS at this server, then: sudo caddy run --config deploy/Caddyfile.example
+admin.example.com {
+	encode gzip
+	request_body {
+		max_size 30MB
+	}
+	reverse_proxy 127.0.0.1:5000
+}

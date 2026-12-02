@@ -1,0 +1,26 @@
+# systemd service: keeps Helppora running, restarts it if it stops, and starts it after a reboot.
+# Install: sudo cp deploy/helppora.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now helppora
+# Change /opt/helppora to the folder where you put the project, and "helppora" to the user that owns it.
+[Unit]
+Description=Helppora website and admin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=helppora
+WorkingDirectory=/opt/helppora/server
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+# server/.env is read by the app itself (keep it private: chmod 600 server/.env)
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
